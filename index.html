@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>هدية السنة الجديدة 2027</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #1a070d;
+      --bg-glow: #421222;
+      --gold: #e8c97a;
+      --gold-dark: #b89340;
+      --cream: #faf3e8;
+      --envelope-front: #6e152b;
+      --envelope-back: #4d0d1d;
+      --envelope-flap: #871c36;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg-dark) 65%);
+      color: var(--cream);
+      min-height: 100vh;
+      overflow-x: hidden;
+      text-align: center;
+    }
+
+    #canvas-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 20px 16px 80px;
+    }
+
+    /* 1. العد التنازلي */
+    #countdown-section {
+      min-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity 0.8s ease;
+    }
+
+    .year-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 4.5rem;
+      color: var(--gold);
+      letter-spacing: 4px;
+      line-height: 1;
+      text-shadow: 0 0 25px rgba(232, 201, 122, 0.35);
+    }
+
+    .new-year-sub {
+      font-size: 0.9rem;
+      letter-spacing: 6px;
+      color: rgba(250, 243, 232, 0.7);
+      margin-top: 8px;
+      margin-bottom: 30px;
+    }
+
+    .cd-heading {
+      font-size: 1.8rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .timer-grid {
+      display: flex;
+      gap: 10px;
+      direction: ltr;
+      margin-bottom: 30px;
+    }
+
+    .time-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(232, 201, 122, 0.25);
+      border-radius: 12px;
+      width: 72px;
+      padding: 14px 6px;
+      backdrop-filter: blur(6px);
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+    }
+
+    .time-box small {
+      display: block;
+      font-size: 0.8rem;
+      color: rgba(250, 243, 232, 0.7);
+      margin-top: 4px;
+    }
+
+    .cd-note {
+      font-size: 0.95rem;
+      color: rgba(250, 243, 232, 0.8);
+    }
+
+    /* 2. المحتوى الرئيسي */
+    #main-content {
+      display: none;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+
+    .hero-celebration {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .happy-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      color: var(--cream);
+      text-shadow: 0 0 20px rgba(232, 201, 122, 0.4);
+      margin-bottom: 12px;
+    }
+
+    .partner-name {
+      font-size: 2rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* 3. الظرف والرسالة */
+    .envelope-section {
+      padding: 40px 0 60px;
+    }
+
+    .to-label {
+      font-size: 1.9rem;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .envelope-wrapper {
+      position: relative;
+      width: 290px;
+      height: 190px;
+      margin: 0 auto 16px;
+      cursor: pointer;
+      perspective: 1000px;
+    }
+
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-back);
+      border-radius: 10px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 105px;
+      background: var(--envelope-flap);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top;
+      transition: transform 0.6s ease;
+      z-index: 4;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: var(--envelope-front);
+      clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%);
+      border-radius: 0 0 10px 10px;
+      z-index: 3;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      background: radial-gradient(circle at 30% 30%, #f3da96, var(--gold-dark));
+      border-radius: 50%;
+      z-index: 5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 1.5rem;
+      color: #4d0d1d;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      transition: opacity 0.3s ease;
+    }
+
+    .envelope-wrapper.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+
+    .envelope-wrapper.open .wax-seal {
+      opacity: 0;
+    }
+
+    .tap-hint {
+      font-size: 0.9rem;
+      color: rgba(250, 243, 232, 0.65);
+    }
+
+    .letter-card {
+      display: none;
+      background: var(--cream);
+      color: #2c1018;
+      border-radius: 16px;
+      padding: 40px 22px 30px;
+      margin-top: 20px;
+      position: relative;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.45);
+      text-align: center;
+      animation: popUp 0.7s ease forwards;
+      overflow: hidden;
+    }
+
+    @keyframes popUp {
+      from { opacity: 0; transform: translateY(30px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 16px;
+      right: -35px;
+      background: #7a162f;
+      color: var(--gold);
+      padding: 5px 45px;
+      transform: rotate(38deg);
+      font-size: 0.85rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    .letter-card h3 {
+      font-size: 1.5rem;
+      color: #7a162f;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .letter-card p {
+      font-size: 1.05rem;
+      line-height: 2;
+      margin-bottom: 16px;
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .signature {
+      font-size: 1.4rem;
+      color: #7a162f;
+      font-weight: 700;
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    /* 4. ذكريات السنة (12 شهر) */
+    .memories-section {
+      padding: 50px 0 40px;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      margin-bottom: 24px;
+      font-weight: 600;
+    }
+
+    .string-lights {
+      width: 100%;
+      height: 18px;
+      border-bottom: 2px solid rgba(232, 201, 122, 0.5);
+      border-radius: 50%;
+      position: relative;
+      margin-bottom: -10px;
+    }
+
+    .polaroid-track {
+      display: flex;
+      gap: 20px;
+      overflow-x: auto;
+      padding: 24px 10px 20px;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .polaroid-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .polaroid {
+      flex: 0 0 260px;
+      scroll-snap-align: center;
+      background: #fff;
+      padding: 12px 12px 22px;
+      border-radius: 4px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+      position: relative;
+      color: #2c1018;
+    }
+
+    .polaroid::before {
+      content: '';
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 10px;
+      height: 24px;
+      background: var(--gold);
+      border-radius: 2px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .polaroid img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      display: block;
+      border-radius: 2px;
+      background: #f0e6d8;
+    }
+
+    .polaroid span {
+      display: block;
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      margin-top: 12px;
+      color: #3a1a22;
+    }
+
+    .swipe-hint {
+      font-size: 0.9rem;
+      color: rgba(250, 243, 232, 0.7);
+      margin-top: 8px;
+    }
+
+    /* 5. السؤال النهائي */
+    .final-section {
+      padding: 60px 10px 40px;
+    }
+
+    .one-last {
+      font-size: 0.8rem;
+      letter-spacing: 5px;
+      color: rgba(250, 243, 232, 0.6);
+      margin-bottom: 12px;
+    }
+
+    .question-text {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+    }
+
+    .buttons-area {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      min-height: 70px;
+      position: relative;
+    }
+
+    .btn-yes {
+      background: linear-gradient(135deg, #f3da96, var(--gold-dark));
+      color: #2c1018;
+      border: none;
+      padding: 14px 36px;
+      border-radius: 50px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(232, 201, 122, 0.35);
+      transition: transform 0.2s ease;
+      z-index: 2;
+    }
+
+    .btn-yes:active {
+      transform: scale(0.95);
+    }
+
+    .btn-no {
+      background: transparent;
+      color: var(--cream);
+      border: 1px dashed rgba(250, 243, 232, 0.6);
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-family: 'Cairo', sans-serif;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      position: relative;
+    }
+
+    .tease-msg {
+      min-height: 28px;
+      margin-top: 14px;
+      color: var(--gold);
+      font-size: 1.05rem;
+    }
+
+    .final-welcome {
+      display: none;
+      margin-top: 30px;
+      animation: popUp 0.8s ease forwards;
+    }
+
+    .final-welcome h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .final-welcome p {
+      font-size: 1.15rem;
+      color: var(--cream);
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="canvas-bg"></canvas>
+
+  <div class="container">
+    <!-- 1. قسم العد التنازلي -->
+    <section id="countdown-section">
+      <div class="year-title">2027</div>
+      <div class="new-year-sub">NEW YEAR</div>
+      <h2 class="cd-heading">العد التنازلي</h2>
+
+      <div class="timer-grid">
+        <div class="time-box"><span id="days">00</span><small>يوم</small></div>
+        <div class="time-box"><span id="hours">00</span><small>ساعة</small></div>
+        <div class="time-box"><span id="minutes">00</span><small>دقيقة</small></div>
+        <div class="time-box"><span id="seconds">06</span><small>ثانية</small></div>
+      </div>
+
+      <p class="cd-note">الهدية هتتفتح ليلة 31 ديسمبر الساعة 12</p>
+    </section>
+
+    <!-- 2. المحتوى الرئيسي بعد انتهاء العداد -->
+    <div id="main-content">
+      <section class="hero-celebration">
+        <h1 class="happy-title">Happy New Year</h1>
+        <div class="partner-name" id="partner-name-hero">سارة</div>
+      </section>
+
+      <!-- 3. قسم الظرف والرسالة -->
+      <section class="envelope-section">
+        <div class="to-label">إلى <span id="partner-name-to">سارة</span>..</div>
+
+        <div class="envelope-wrapper" id="envelope" onclick="openLetter()">
+          <div class="envelope-back"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="wax-seal">*</div>
+        </div>
+        <div class="tap-hint" id="tap-hint">دوس على الظرف</div>
+
+        <div class="letter-card" id="letter-card">
+          <div class="ribbon">2027</div>
+          <h3>روح قلب سامر،</h3>
+          <p>روح قلب سامر و حته السكر و البسبوسه بتاعتي و دلوعة قلبي و اجمل بنوته ف الدنيا كلها ♥️🫶🏻 كل سنه وانتي حبيبتي و صاحبتي و بنتي و كل حاجه حلوه ف حياتي وكل سنه وانتي معايا ومنوره دنيتي و ماليه قلبي فرحه وحب ودلع ♥️</p>
+          <p>عارفه انا داخل السنه الجديده وانا جوايا كلام كتير اووووي ليكي ونفسي اقولك قد ايه انا ممتن لكل لحظه عشتها معاكي وقد ايه ذكرياتنا بالنسبالي غاليه وم مجرد مواقف عدت وخلاص دي حاجات عايشه جوايا وكل ما افتكرها قلبي يفرح من تاني ♥️</p>
+          <p>عارفه اول ما بشوفك بعد ما اكون مستني اللحظه دي قد ايه قلبي بيفرح وبيبقى عايز يجري عليكي ويفضل جنبك وميفارقكيش. فاكره لما اتقابلنا اول مره ف الجمعه و قعدنا عند هندسه دي كانت اول مره نخرج سوا و مكنتيش عوزه نقعد ف مكان عشان متدفعيش، و تاني مره خرجنا و روحنا الكافيه و نامت علي كتفك بجد تحفه اوووووووي عارفه اللحظه دي لوحدها عندي بالدنيا كلها وكل مره بشوفك فيها بحس اني لسه بشوفك اول مره وبفرح بيكي بنفس اللهفه ويمكن اكتر كمان.</p>
+          <p>فاكره مشاويرنا سوا ولما كنتي معايا وانا بخلص ورق زياد وقد ايه كنت مبسوط انك جنبي وان حتى المشوار اللي ممكن يكون عادي بالنسبالي بقى يوم جميل عشان انتي كنتي معايا ♥️🫶🏻 وفاكره لما بنبقى جعانين و نقعد ندور ناكل ايه و انا دايما مش عارف بس المهم ناكل سوا وان الاكل نفسه بيبقى له طعم تاني وانتي قاعدة قدامي وبنتكلم ونهزر وكل شويه ابصلك وانبسط اني قاعد معاكي 😘</p>
+          <p>وفاكر ضحكتك اللي بتخلي اي مكان احلى وبتخليني انسى انا كنت بفكر ف ايه اصلا، ضحكتك دي ليها مكان لوحدها ف قلبي وشكل وشك وانتي بتضحكي بيبقى تحفه اووووي وانا ببقى نفسي افضل باصصلك ومش عايز اللحظه تخلص ♥️ وفاكره كل مره بنقعد نحكي فيها ونرغي ف اي كلام ونضحك على حاجات تافهه ومحدش غيرنا ممكن يفهم احنا بنضحك عليها ليه، وفاكر دلالك عليا وشقاوتك ونظراتك وطريقتك لما تبقي عايزه حاجه مني وانا ببقى عارف اني خلاص هعملها من غير ما تفكري مرتين، انتي عارفه ان دلوعة سامر ليها معاملة خاصة ومفيش عندها رفض للطلبات ♥️</p>
+          <p>وفاكره لحظات الوداع لما كل واحد فينا بيروح ف طريقه وانا اول ما بتغيبي عن عيوني بحس اني وحشتيني وابقى نفسي ارجع اشوفك تاني حتى لو لسه من شوية كنا مع بعض ♥️ كل الذكريات دي مهما كانت بسيطه هي عندي حاجات كبيرة اووووي عشان انتي اللي فيها وعشان كل لحظه معاكي بتسيب جوايا احساس حلو بيفضل معايا بعد ما اليوم يخلص، انا ساعات ببقى قاعد لوحدي وافتكر موقف حصل بينا او كلمه قولتيها او ضحكه ضحكناها الاقي نفسي بابتسم من غير ما احس وافتكر قد ايه انا محظوظ ان عندي انسانه زيك ف حياتي ♥️🫶🏻</p>
+          <p>ونفسي السنه الجديده نضيف لذكرياتنا حاجات كتير اووووي، نفسي يبقى عندنا صور اكتر وضحك اكتر وخروجات اكتر ومشاوير ملهاش لازمه بس تبقى احلى مشاوير عشان احنا فيها، ونروح اماكن جديده ونجرب حاجات جديده وناكل سوا ونتصور سوا ونقعد نحكي بالساعات ونفضل نفتكر الايام دي بعد سنين ونقول فاكره اليوم ده كان حلو ازاي وفاكره ضحكنا قد ايه وفاكره عملنا ايه ساعتها ♥️ نفسي يبقى عندنا ذكريات لكل فصل من السنه ولكل مناسبه ولكل يوم مميز ونفضل نعمل حاجات تفرح قلبنا ونبقى سند لبعض ف الايام الصعبه قبل الحلوه ونفضل ماسكين ف ايد بعض مهما الدنيا لفت بينا ♥️</p>
+          <p>ووعد مني ليكي اني هحاول اخلي السنه دي مليانه حب واهتمام ودلع اكتر بكتير وهعوضك عن كل لحظه قصرت فيها وعن كل وقت مش قدرت اكون معاكي فيه، وهفضل احاول اكون سبب ف ضحكتك وراحتك وسعادتك، انتي تستاهلي كل الحلو اللي ف الدنيا وتستاهلي تعيشي ايام حلوه كتير وتفضلي مدلعة ومحبوبه ومطمنه وانا نفسي اكون جنبك ف كل ده ♥️😘</p>
+          <p>كل سنه وانتي قمري وسكرتي وبسبوستي وعيون سامر، وكل سنه وانتي اجمل ذكرى ف ايامي واجمل حاضر ف حياتي واحلى مستقبل نفسي اعيشه معاكي. كل سنه وانتي معايا وكل سنه بنحب بعض اكتر وكل سنه بنعمل ذكريات اجمل من اللي قبلها، وربنا ما يحرمنيش منك ولا من ضحكتك ولا من صوتك ولا من دلالك اللي بيجنني ♥️ بحبك اووووووي يسوووووو وعايز كل السنين الجايه تكون لينا ونفضل نكبر ف حبنا ونفضل نختار بعض كل يوم وكل سنه ♥️♥️🫶🏻</p>
+          <div class="signature" id="my-signature">سامر</div>
+        </div>
+      </section>
+
+      <!-- 4. قسم ذكريات السنة (12 شهر) -->
+      <section class="memories-section">
+        <h2 class="section-title">ذكريات السنة</h2>
+        <div class="string-lights"></div>
+
+        <div class="polaroid-track">
+          <div class="polaroid"><img src="images/1.jpeg" alt="January"><span>January</span></div>
+          <div class="polaroid"><img src="images/2.jpeg" alt="February"><span>February</span></div>
+          <div class="polaroid"><img src="images/3.jpeg" alt="March"><span>March</span></div>
+          <div class="polaroid"><img src="images/4.jpeg" alt="April"><span>April</span></div>
+          <div class="polaroid"><img src="images/5.jpeg" alt="May"><span>May</span></div>
+          <div class="polaroid"><img src="images/6.jpeg" alt="June"><span>June</span></div>
+          <div class="polaroid"><img src="images/7.jpeg" alt="July"><span>July</span></div>
+          <div class="polaroid"><img src="images/8.jpeg" alt="August"><span>August</span></div>
+          <div class="polaroid"><img src="images/9.jpeg" alt="September"><span>September</span></div>
+          <div class="polaroid"><img src="images/10.jpeg" alt="October"><span>October</span></div>
+          <div class="polaroid"><img src="images/11.jpeg" alt="November"><span>November</span></div>
+          <div class="polaroid"><img src="images/12.jpeg" alt="December"><span>December</span></div>
+        </div>
+
+        <p class="swipe-hint">اسحب وشوف باقي الشهور</p>
+      </section>
+
+      <!-- 5. قسم السؤال النهائي -->
+      <section class="final-section">
+        <div class="one-last">ONE LAST THING</div>
+        <div class="question-text">نكمّل 2027 سوا؟</div>
+
+        <div class="buttons-area">
+          <button class="btn-yes" id="btn-yes" onclick="sayYes()">أكيد</button>
+          <button class="btn-no" id="btn-no" onclick="teaseNo()">هفكر</button>
+        </div>
+
+        <div class="tease-msg" id="tease-msg"></div>
+
+        <div class="final-welcome" id="final-welcome">
+          <p style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 6px;">معمولة بحب</p>
+          <h2>Welcome 2027</h2>
+          <p>2027 جاية.. ومستني أعيشها معاكي.</p>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const TEST_MODE = false; // خليها false قبل ما ترفعه عشان يعد لحد 1 يناير 2027
+    const PARTNER_NAME = "سارة";
+    const MY_NAME = "سامر";
+
+    document.getElementById("partner-name-hero").textContent = PARTNER_NAME;
+    document.getElementById("partner-name-to").textContent = PARTNER_NAME;
+    document.getElementById("my-signature").textContent = MY_NAME;
+
+    let targetTime = TEST_MODE
+      ? Date.now() + 6500
+      : new Date("Jan 1, 2027 00:00:00").getTime();
+
+    const cdInterval = setInterval(() => {
+      const now = Date.now();
+      const diff = targetTime - now;
+
+      if (diff <= 0) {
+        clearInterval(cdInterval);
+        showCelebration();
+        return;
+      }
+
+      const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const m = Math.floor((diff / 1000 / 60) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = String(d).padStart(2, '0');
+      document.getElementById("hours").textContent = String(h).padStart(2, '0');
+      document.getElementById("minutes").textContent = String(m).padStart(2, '0');
+      document.getElementById("seconds").textContent = String(s).padStart(2, '0');
+    }, 250);
+
+    function showCelebration() {
+      const cdSection = document.getElementById("countdown-section");
+      const mainContent = document.getElementById("main-content");
+      cdSection.style.opacity = "0";
+      setTimeout(() => {
+        cdSection.style.display = "none";
+        mainContent.style.display = "block";
+        setTimeout(() => { mainContent.style.opacity = "1"; }, 50);
+        launchFireworks(6);
+      }, 600);
+    }
+
+    function openLetter() {
+      const env = document.getElementById("envelope");
+      env.classList.add("open");
+      document.getElementById("tap-hint").style.display = "none";
+      setTimeout(() => {
+        env.style.display = "none";
+        document.getElementById("letter-card").style.display = "block";
+      }, 700);
+    }
+
+    let noCount = 0;
+    const teaseTexts = [
+      "مفيش تفكير في الموضوع ده",
+      "الزرار ده في إجازة رأس السنة",
+      "الإجابة التانية أسهل على فكرة",
+      "خلاص.. الزرار استقال"
+    ];
+
+    function teaseNo() {
+      const msg = document.getElementById("tease-msg");
+      const btnNo = document.getElementById("btn-no");
+      const btnYes = document.getElementById("btn-yes");
+
+      msg.textContent = teaseTexts[noCount] || "";
+      btnYes.style.transform = `scale(${1 + (noCount + 1) * 0.12})`;
+
+      const randomX = (Math.random() - 0.5) * 90;
+      const randomY = (Math.random() - 0.5) * 30;
+      btnNo.style.transform = `translate(${randomX}px, ${randomY}px)`;
+
+      noCount++;
+      if (noCount >= teaseTexts.length) {
+        btnNo.style.display = "none";
+      }
+    }
+
+    function sayYes() {
+      document.getElementById("btn-no").style.display = "none";
+      document.getElementById("tease-msg").textContent = "";
+      document.getElementById("final-welcome").style.display = "block";
+      launchFireworks(10);
+    }
+
+    const canvas = document.getElementById("canvas-bg");
+    const ctx = canvas.getContext("2d");
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const stars = Array.from({ length: 70 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 1.5,
+      a: Math.random()
+    }));
+
+    let particles = [];
+
+    function launchFireworks(count) {
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const cx = Math.random() * width * 0.8 + width * 0.1;
+          const cy = Math.random() * height * 0.45 + height * 0.1;
+          const colors = ["#e8c97a", "#ffffff", "#ff8fab", "#ffd166"];
+          for (let j = 0; j < 40; j++) {
+            const angle = (Math.PI * 2 * j) / 40;
+            const speed = Math.random() * 3.5 + 1.5;
+            particles.push({
+              x: cx,
+              y: cy,
+              vx: Math.cos(angle) * speed,
+              vy: Math.sin(angle) * speed,
+              alpha: 1,
+              color: colors[Math.floor(Math.random() * colors.length)]
+            });
+          }
+        }, i * 350);
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+
+      stars.forEach(s => {
+        s.a += (Math.random() - 0.5) * 0.05;
+        s.a = Math.max(0.1, Math.min(0.8, s.a));
+        ctx.fillStyle = `rgba(255, 240, 200, ${s.a})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.alpha -= 0.016;
+        if (p.alpha <= 0) {
+          particles.splice(idx, 1);
+          return;
+        }
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      });
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
+</body>
+</html>
